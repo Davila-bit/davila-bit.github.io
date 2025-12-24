@@ -8,73 +8,294 @@
 </head>
 <body>
   <header>
-    <nav class="container">
-      <div class="logo">Diana Avila</div>
+    <nav>
       <div class="nav-links">
-        <a href="#about">About</a>
+        <a href="#home">Home</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="#contact">Contact</a>
-        <a href="Resume_DianaAvila.pdf" target="_blank">Resume</a>
       </div>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <h1>Hi, I'm Diana Avila</h1>
-      <p>Passionate about technology and innovation</p>
-      <a href="Resume_DianaAvila.pdf" target="_blank" class="cta-button">View My Resume</a>
-    </div>
-  </section>
+  <main>
+    <!-- Home section -->
+    <section id="home" class="page-section">
+      <!-- <div class="hero">
+        <div class="intro-image"></div>
+      </div> -->
+      
+      <div class="intro-text-section">
+        <div class="intro-text-box">
+          <p class="intro-text">Hi, my name is Diana!</p>
+        </div>
+        <div class="intro-text-box second-box">
+          <p class="intro-text">I'm an undergraduate student from Georgia State University, I am currently a senior pursing computer science, but my interest lies in ui/ux design. so far my journey is ongoing, but I hope to improve</p>
+        </div>
+        <div class="intro-text-box second-box">
+          <p class="intro-text">About me outside of my work: I like to collect vintage clothing, learn about history, and badminton</p>
+        </div>
+      </div>
+    </section>
 
-  <section id="about" class="about-section">
-    <div class="container">
-      <div class="about-content">
-        <div class="about-text">
-          <h2>About Me</h2>
-          <p>I'm a dedicated professional with a passion for technology and problem-solving. With a strong foundation in various technical skills, I strive to create innovative solutions and contribute to meaningful projects.</p>
-          <p>My experience spans across different domains, and I'm always eager to learn new technologies and take on challenging opportunities.</p>
-          <div class="skills">
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">Git</span>
+    <!-- Portfolio section -->
+    <section id="portfolio" class="page-section" style="display: none;">
+      <div class="portfolio-content">
+        <h2>My Portfolio</h2>
+        <div class="portfolio-grid">
+          <div class="portfolio-box" onclick="openProject('shpe')">
+            <div class="portfolio-image">
+              <img src="SHPE.png" alt="SHPE Redesign">
+            </div>
+            <div class="portfolio-info">
+              <h3>SHPE Redesign</h3>
+              <a href="#" class="portfolio-link">View Project</a>
+            </div>
+          </div>
+          
+          <div class="portfolio-box" onclick="openProject('reliefnet')">
+            <div class="portfolio-image">
+            </div>
+            <div class="portfolio-info">
+              <h3>ReliefNet</h3>
+              <a href="#" class="portfolio-link">View Project</a>
+            </div>
+          </div>
+          
+          <div class="portfolio-box" onclick="openProject('newproject')">
+            <div class="portfolio-image">
+              <img src="thriftopedia.png" alt="Thriftopedia">
+            </div>
+            <div class="portfolio-info">
+              <h3>Thriftopedia</h3>
+              <a href="#" class="portfolio-link">View Project</a>
+            </div>
           </div>
         </div>
-        <div class="about-text">
-          <h2>What I Do</h2>
-          <p>I specialize in developing robust and scalable applications, working with modern technologies and best practices. My approach combines technical expertise with creative problem-solving to deliver exceptional results.</p>
-          <p>I believe in continuous learning and staying up-to-date with the latest industry trends and technologies.</p>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact" class="contact-section">
-    <div class="container">
-      <h2>Get In Touch</h2>
-      <div class="contact-info">
-        <div class="contact-item">
-          <h3>Email</h3>
-          <p>diana.avila@example.com</p>
+    <!-- Project pages -->
+    <section id="shpe-project" class="page-section" style="display: none;">
+      <div class="project-content">
+        <div class="project-header">
+          <button class="back-btn" onclick="goBack()">← Back</button>
+          <h2>SHPE Redesign</h2>
         </div>
-        <div class="contact-item">
-          <h3>LinkedIn</h3>
-          <p>linkedin.com/in/diana-avila</p>
+        <div class="project-details">
+          <div class="project-description">
+            <h3>Project Overview</h3>
+            <p>Detailed description of the SHPE Redesign project, including the challenges faced, solutions implemented, and technologies used.</p>
+            <h3>Technologies Used</h3>
+            <ul>
+              <li>HTML/CSS</li>
+              <li>JavaScript</li>
+              <li>Responsive Design</li>
+            </ul>
+          </div>
+          <div class="project-image-large">
+            <img id="shpe-main-img" src="Group 2.png" alt="SHPE Redesign" data-state="first">
+            <button type="button" class="back-btn" id="shpe-toggle-btn" onclick="toggleShpeMore()">Next →</button>
+          </div>
         </div>
-        <div class="contact-item">
-          <h3>GitHub</h3>
-          <p>github.com/davila-bit</p>
+        
+      </div>
+    </section>
+
+    <section id="newproject-project" class="page-section" style="display: none;">
+      <div class="project-content">
+        <div class="project-header">
+          <button class="back-btn" onclick="goBack()">← Back</button>
+          <h2>Thriftopedia</h2>
+        </div>
+        <div class="project-details">
+          <div class="project-description">
+            <h3>Project Overview</h3>
+            <p>Thriftopedia is a concept project focused on showcasing thrifted pieces and organizing them into an accessible catalog. This section can describe the goals, users, and outcomes.</p>
+            <h3>Tools</h3>
+            <ul>
+              <li>Figma</li>
+            </ul>
+          </div>
+          <div class="project-image-large">
+            <img id="thrift-main-img" src="thrift 1.png" alt="Thriftopedia" data-state="first">
+            <button type="button" class="back-btn" id="thrift-toggle-btn" onclick="toggleImage('thrift-main-img','thrift-toggle-btn','thrift 1.png','thrift2.png')">Next →</button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="reliefnet-project" class="page-section" style="display: none;">
+      <div class="project-content">
+        <div class="project-header">
+          <button class="back-btn" onclick="goBack()">← Back</button>
+          <h2>ReliefNet</h2>
+        </div>
+        <div class="project-details">
+          <div class="project-description">
+            <h3>Project Overview</h3>
+            <p>ReliefNet is a semester-long software engineering project. Our goal is to develop a web application designed to help gather and provide resources for the ALICE population.</p>
+            <h3>Challenges</h3>
+            <p>One of the main challenges we faced was understanding the specific needs of the ALICE population and ensuring our application would be accessible to users with varying levels of technical literacy and limited resources.</p>
+            <h3>Tools</h3>
+            <ul>
+              <li>Figma</li>
+            </ul>
+          </div>
+          <div class="project-image-large">
+            <img id="rel-main-img" src="eligibilty.png" alt="Eligibility" data-state="first">
+            <button type="button" class="back-btn" id="rel-toggle-btn" onclick="toggleImage('rel-main-img','rel-toggle-btn','eligibilty.png','eligibilty.png')">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact" class="page-section" style="display: none;">
+      <div class="contact-section">
+        <div class="contact-welcome-box">
+          <h2 class="contact-title">Want to Connect? <span class="contact-subtitle">Send me an email</span></h2>
+          <ul class="contact-info-list">
+            <li>Will respond within a couple of hours to a maximum of 3 days</li>
+            <li>Based in Atlanta, but open to relocation</li>
+          </ul>
+        </div>
+        <div class="contact-form-box">
+          <form class="contact-form" action="#" method="POST">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Simple navigation script
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Hide all sections
+        document.querySelectorAll('.page-section').forEach(section => {
+          section.style.display = 'none';
+        });
+        
+        // Show the clicked section
+        const targetId = this.getAttribute('href').substring(1);
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.style.display = 'block';
+          // Save current page to localStorage
+          localStorage.setItem('currentPage', targetId);
+        }
+      });
+    });
+
+    // Project navigation functions
+    function openProject(projectId) {
+      // Hide all sections
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.style.display = 'none';
+      });
+      
+      // Show the project page
+      const projectSection = document.getElementById(projectId + '-project');
+      if (projectSection) {
+        projectSection.style.display = 'block';
+        // Save current page to localStorage
+        localStorage.setItem('currentPage', projectId + '-project');
+      }
+    }
+
+    function goBack() {
+      // Hide all sections
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.style.display = 'none';
+      });
+      
+      // Show portfolio section
+      const portfolioSection = document.getElementById('portfolio');
+      if (portfolioSection) {
+        portfolioSection.style.display = 'block';
+        // Save current page to localStorage
+        localStorage.setItem('currentPage', 'portfolio');
+      }
+    }
+
+    // Toggle extra SHPE content
+    function toggleShpeMore() {
+      const img = document.getElementById('shpe-main-img');
+      const btn = document.getElementById('shpe-toggle-btn');
+      if (!img || !btn) return;
+      const firstSrc = 'Group 2.png';
+      const secondSrc = 'Group 3.png';
+      const showingSecond = img.getAttribute('data-state') === 'second';
+      if (showingSecond) {
+        img.src = firstSrc;
+        img.alt = 'SHPE Redesign';
+        img.setAttribute('data-state', 'first');
+        btn.textContent = 'Next →';
+      } else {
+        img.src = secondSrc;
+        img.alt = 'SHPE Redesign Additional';
+        img.setAttribute('data-state', 'second');
+        btn.textContent = 'Previous ←';
+      }
+    }
+
+    // Generic image toggle for project pages
+    function toggleImage(imgId, btnId, firstSrc, secondSrc) {
+      const img = document.getElementById(imgId);
+      const btn = document.getElementById(btnId);
+      if (!img || !btn) return;
+      const showingSecond = img.getAttribute('data-state') === 'second';
+      if (showingSecond) {
+        img.src = firstSrc;
+        img.setAttribute('data-state', 'first');
+        btn.textContent = 'Next →';
+      } else {
+        img.src = secondSrc;
+        img.setAttribute('data-state', 'second');
+        btn.textContent = 'Previous ←';
+      }
+    }
+
+    // Restore page on refresh
+    window.addEventListener('load', function() {
+      const savedPage = localStorage.getItem('currentPage');
+      if (savedPage) {
+        // Hide all sections
+        document.querySelectorAll('.page-section').forEach(section => {
+          section.style.display = 'none';
+        });
+        
+        // Show the saved page
+        const targetSection = document.getElementById(savedPage);
+        if (targetSection) {
+          targetSection.style.display = 'block';
+        }
+      }
+    });
+  </script>
 
   <footer>
-    <div class="container">
-      <p>&copy; 2024 Diana Avila. All rights reserved.</p>
-    </div>
+    <p>&copy; 2024 Diana Avila. All rights reserved.</p>
   </footer>
+
 </body>
 </html>
+
